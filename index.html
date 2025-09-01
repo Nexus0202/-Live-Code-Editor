@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="code_runner.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+    <title>Live Code Editor</title>
+</head>
+<body>
+    <div id="main">
+        <div id="left-part">
+            <div class="content">
+                <label><i class="ri-html5-line"></i>HTML</label>
+                <textarea></textarea>
+            </div>
+            <div class="content">
+                <label><i class="ri-css3-line"></i>CSS</label>
+                <textarea></textarea>
+            </div>
+            <div class="content">
+                <label><i class="ri-javascript-line"></i>Java Script</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div id="right-part">
+            <label><i class="ri-play-fill"></i>Output</label>
+            <iframe id="output"></iframe>
+        </div>
+    </div>
+    <script>
+        let output = document.querySelector("#output");
+        let allInput = document.querySelectorAll("#left-part textarea")
+
+        let htmlCode,cssCode,jsCode = '';
+        
+        allInput.forEach((el,index)=>{
+            el.addEventListener("keyup",()=>{
+                if(index == 0){
+                    htmlCode = el.value;
+                }
+                if(index == 1){
+                    cssCode = el.value;
+                }
+                if(index == 2){
+                    jsCode = el.value;
+                }
+                output.contentDocument.body.innerHTML = htmlCode;
+                output.contentDocument.head.innerHTML = `<style>${cssCode}</style>`;
+                output.contentWindow.eval(jsCode)
+            });
+        })
+    </script>
+</body>
+</html>
